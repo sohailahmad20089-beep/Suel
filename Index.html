@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRITICAL_SYSTEM_HALT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bungee+Inline&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #000; height: 100vh; overflow: hidden; font-family: 'Share Tech Mono', monospace; color: #0f0; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+        /* Hacker Console */
+        #hacker-ui { width: 85%; font-size: 13px; line-height: 1.6; }
+        .red { color: #ff0000; font-weight: bold; }
+        
+        /* Hacker Logo Screen */
+        #hacker-logo-screen { display: none; text-align: center; animation: glitch 0.2s infinite; }
+        .skull { font-size: 100px; filter: drop-shadow(0 0 20px #ff0000); }
+        .hacked-text { color: #ff0000; font-size: 20px; font-weight: bold; letter-spacing: 5px; margin-top: 10px; }
+        .dev-name { color: #fff; text-shadow: 0 0 10px #0f0; font-size: 14px; }
+
+        /* Birthday Card */
+        #wish-card { display: none; text-align: center; z-index: 100; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .main-text { font-family: 'Bungee Inline', cursive; font-size: 35px; color: #fff; text-shadow: 0 0 20px #ff0000; }
+        .name-text { font-size: 55px; font-weight: 900; background: linear-gradient(45deg, #ffd700, #ff00ea); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 10px #fff); }
+
+        /* Interactive Cake */
+        #cake-box { margin-top: 20px; cursor: pointer; font-size: 70px; }
+        .cake-slice { display: inline-block; transition: 0.5s; }
+        .cut { transform: translateX(15px) rotate(10deg); opacity: 0.8; }
+
+        /* Animations */
+        @keyframes glitch {
+            0% { transform: translate(2px,0); }
+            50% { transform: translate(-2px,0); opacity: 0.8; }
+            100% { transform: translate(0,0); }
+        }
+        @keyframes popIn { from { scale: 0; } to { scale: 1; } }
+        .heavy-shake { animation: shake 0.1s infinite; }
+        @keyframes shake { 0% { transform: translate(3px,3px); } 50% { transform: translate(-3px,-3px); } }
+    </style>
+</head>
+<body onclick="startExploit()">
+
+    <div id="hacker-ui">
+        <p>> CONNECTING TO REMOTE SERVER...</p>
+        <p id="l1" style="display:none;">> BYPASSING GOOGLE_AUTH... <span class="red">[OK]</span></p>
+        <p id="l2" style="display:none;">> EXTRACTING VLOG_DATA... <span class="red">[100%]</span></p>
+        <p id="l3" style="display:none;">> INJECTING MALWARE... <span class="red">[DONE]</span></p>
+        <p id="l4" style="display:none;">> DESTROYING DATABASE... <span class="red">FAILED!</span></p>
+        <p id="l5" style="display:none;">> OVERRIDING SYSTEM CONTROL...</p>
+    </div>
+
+    <div id="hacker-logo-screen">
+        <div class="skull">☠️</div>
+        <p class="hacked-text">SYSTEM HACKED</p>
+        <p class="dev-name">BY SUHEL DEVELOPER</p>
+    </div>
+
+    <div id="wish-card">
+        <p style="color: #0f0; margin-bottom: 10px;">[DECRYPTION SUCCESSFUL]</p>
+        <p class="main-text">HAPPY BIRTHDAY</p>
+        <p class="name-text">MAAZ VLOGGER</p>
+        
+        <div id="cake-box" onclick="cutCake(event)">
+            <span id="c1" class="cake-slice">🎂</span>
+            <p id="hint" style="color: #0f0; font-size: 12px; margin-top: 10px;">[TAP CAKE TO UNLOCK PARTY]</p>
+        </div>
+        <p style="font-size: 10px; color: #555; margin-top: 20px;">SECURED BY: SUHEL X MODS</p>
+    </div>
+
+    <script>
+        let run = false;
+        function startExploit() {
+            if(run) return; run = true;
+
+            // Hacker Typing
+            setTimeout(() => { document.getElementById('l1').style.display='block'; }, 700);
+            setTimeout(() => { document.getElementById('l2').style.display='block'; }, 1400);
+            setTimeout(() => { document.getElementById('l3').style.display='block'; }, 2100);
+            setTimeout(() => { document.getElementById('l4').style.display='block'; }, 2800);
+            setTimeout(() => { 
+                document.getElementById('l5').style.display='block'; 
+                document.body.classList.add('heavy-shake');
+            }, 3500);
+
+            // Show Hacker Logo
+            setTimeout(() => {
+                document.getElementById('hacker-ui').style.display = 'none';
+                document.body.classList.remove('heavy-shake');
+                document.getElementById('hacker-logo-screen').style.display = 'block';
+            }, 5000);
+
+            // Final Reveal
+            setTimeout(() => {
+                document.getElementById('hacker-logo-screen').style.display = 'none';
+                document.getElementById('wish-card').style.display = 'block';
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            }, 7500);
+        }
+
+        function cutCake(e) {
+            e.stopPropagation();
+            document.getElementById('c1').innerHTML = "🍰 🍰";
+            document.getElementById('c1').classList.add('cut');
+            document.getElementById('hint').innerText = "VLOG ACCESS GRANTED! ENJOY!";
+            
+            // Party Rain
+            var end = Date.now() + (10 * 1000);
+            (function frame() {
+                confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff0000', '#ffd700'] });
+                confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff0000', '#ffd700'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+</html>
